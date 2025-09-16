@@ -2,67 +2,76 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Employee;
+use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
+    /**Display a listing of the resource.
      */
     public function index()
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
+        //GET
+        return view('employees.index');
+    }    /**Show the form for creating a new resource.
      */
     public function create()
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
+        //GET
+        return view('employees.create');
+    }    /**Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        //
-    }
+        //POST
+        // INsERT INTO employees (name, email, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?)
+        $employee = Employee::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'position' => $request->position,
+        ]);
 
-    /**
-     * Display the specified resource.
+        // check if employee was created
+        if (!$employee) {
+            return back()->with('error', 'Employee not created');
+        }
+
+        return redirect()->route('employees.index')->with('success', 'Employee created successfully');
+    }/**Display the specified resource.
      */
-
     public function show(Employee $employee)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
+        //GET
+        return view('employees.show', compact('employee'));
+    }    /**Show the form for editing the specified resource.
      */
-
     public function edit(Employee $employee)
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
+        //GET
+        return view('employees.edit', compact('employee'));
+    }    /**Update the specified resource in storage.
      */
-
     public function update(Request $request, Employee $employee)
     {
-        //
-    }
+        //PUT/PATCH
+        $employee = tap($employee)->update([
+            'name' => $request->name,
+            'email' => $request->email,
+        ]);
 
-    /**
-     * Remove the specified resource from storage.
+        // check if employee was updated
+        if (!$employee) {
+            return back()->with('error', 'Employee not updated');
+        }
+
+        return redirect()->route('employees.index')->with('success', 'Employee updated successfully');
+    }/**Remove the specified resource from storage.
      */
     public function destroy(Employee $employee)
     {
-        //
+        //DELETE
+        $employee->delete();
+
+        return redirect()->route('employees.index')->with('success', 'Employee deleted successfully');
     }
 }
