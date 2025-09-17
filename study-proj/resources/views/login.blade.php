@@ -20,6 +20,21 @@
                 <v-spacer></v-spacer>
                 <v-btn to="/" variant="text" color="white">Home</v-btn>
                 <v-btn href="/register" variant="text" color="white">Register</v-btn>
+                <v-menu transition="scale-transition" location="bottom end">
+                    <template #activator="{ props }">
+                        <v-btn v-bind="props" icon color="white">
+                            <v-icon>mdi-account-circle</v-icon>
+                        </v-btn>
+                    </template>
+                    <v-list>
+                        <v-list-item href="/profile">
+                            <v-list-item-title>Profile</v-list-item-title>
+                        </v-list-item>
+                        <v-list-item href="/logout">
+                            <v-list-item-title>Logout</v-list-item-title>
+                        </v-list-item>
+                    </v-list>
+                </v-menu>
             </v-app-bar>
             <v-main>
                 <v-container class="d-flex align-center justify-center" style="height: 100vh;">

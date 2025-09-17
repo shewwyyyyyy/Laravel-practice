@@ -9,6 +9,7 @@ Route::get('/', function () {
     return view('login');
 });
 
+
 Route::get('/login', function () {
     return view('login');
 });
@@ -23,5 +24,6 @@ Route::post('/register', [AuthController::class, 'register']);
 
 Route::resource('employees', EmployeeController::class);
 
+
+
 ?>
-<v-btn href="/register" variant="text" color="white">Register</v-btn>

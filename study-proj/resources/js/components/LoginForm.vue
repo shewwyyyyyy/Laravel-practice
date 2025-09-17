@@ -58,5 +58,5 @@ function submitForm() {
 </script>
 
 <style scoped>
-/* Vuetify handles most styling. Add custom styles here if needed. */
-</style>
+
+/*LoginForm.vue</style>*/

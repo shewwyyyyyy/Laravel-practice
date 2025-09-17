@@ -12,7 +12,10 @@ class EmployeeController extends Controller
     public function index()
     {
         //GET
-        return view('employees.index');
+       
+        $employees = Employee::all();
+        return view('employees.index', compact('employees'));
+                                                                                                 
     }    /**Show the form for creating a new resource.
      */
     public function create()
@@ -23,12 +26,18 @@ class EmployeeController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'first_name' => 'required|string|max:50',
+            'last_name' => 'required|string|max:50',
+            'email' => 'required|email|max:100|unique:employees,email',
+        ]); 
+
         //POST
         // INsERT INTO employees (name, email, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?)
         $employee = Employee::create([
-            'name' => $request->name,
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
             'email' => $request->email,
-            'position' => $request->position,
         ]);
 
         // check if employee was created
@@ -55,7 +64,8 @@ class EmployeeController extends Controller
     {
         //PUT/PATCH
         $employee = tap($employee)->update([
-            'name' => $request->name,
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
             'email' => $request->email,
         ]);
 

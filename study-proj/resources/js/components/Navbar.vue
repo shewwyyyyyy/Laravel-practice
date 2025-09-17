@@ -1,4 +1,6 @@
+
 <template>
+  
   <v-app-bar app color="primary" dark>
     <v-toolbar-title>My App</v-toolbar-title>
     <v-spacer></v-spacer>
@@ -9,5 +11,6 @@
 </template>
 
 <script setup>
+//Navbar.vue
 // Add logic here if needed in the future
 </script>

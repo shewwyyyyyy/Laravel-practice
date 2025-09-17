@@ -16,6 +16,7 @@
 </template>
 
 <script setup>
+//RegisterForm.vue
 import { ref } from 'vue';
 
 const name = ref('');

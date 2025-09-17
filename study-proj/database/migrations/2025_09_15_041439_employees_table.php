@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('last_name', 50);
             $table->string('email', 100)->unique();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
